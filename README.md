@@ -4,7 +4,8 @@ Cook with what you have at home. Tap the ingredients in your kitchen and the app
 
 - 50 meals (20 Ethiopian, 30 modern) and 65 ingredients in English and Amharic
 - Step-by-step cooking with timers
-- Estimated calories and protein per serving
+- Estimated calories, protein, carbs and fat per serving, from USDA food values ([details](docs/nutrition.md))
+- Favorites and a page for what you ate today
 - Weekly plan, shopping list priced in Birr (ETB)
 - Calendar with Ethiopian dates and Orthodox fasting days (ጾም)
 - Your own recipes, ingredients and photos
@@ -47,7 +48,8 @@ npx cap open android
 | --- | --- |
 | `www/recipes.js` | Built-in recipes and ingredients |
 | `www/app.js` | How the app works |
-| `www/index.html` | Pages and styles |
+| `www/index.html` | Pages |
+| `www/style.css` | Colors and layout |
 | `www/img/` | Food photos |
 | `scripts/` | Recipe check and offline file list |
 
@@ -60,7 +62,7 @@ npx cap open android
 ## Good to know
 
 - Everything a person adds is saved on their own phone. There are no accounts and no server yet.
-- Calories are estimates from standard ingredient values. The recipes still need to be test-cooked.
+- Calories are estimates from USDA values for each ingredient. The recipes still need to be test-cooked.
 - Fasting days follow the usual church rules. Muslim holidays are not included yet.
 - The app needs a recent Android System WebView (version 123 or newer).
 

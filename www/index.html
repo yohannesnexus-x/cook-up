@@ -1,40 +1,21 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Cook Up</title>
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Cook with what you have at home. Ethiopian and modern recipes, weekly plan, fasting calendar and shopping list.">
-<meta name="theme-color" content="#ffce33">
+<meta name="theme-color" content="#1c5a34">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
-<style>
-@font-face{font-family:Rubik;src:url(fonts/rubik-latin-wght-normal.woff2) format("woff2");font-weight:300 900;font-display:swap}
-@font-face{font-family:"Noto Sans Ethiopic";src:url(fonts/noto-sans-ethiopic-ethiopic-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+1200-139F,U+2D80-2DDF,U+AB00-AB2F}
-:root{color-scheme:light dark;--bg:light-dark(#fff,#1c120e);--ink:light-dark(#26150e,#fff4ea);--dim:light-dark(#6d574c,#c9b3a6);--soft:light-dark(#f6f1ee,#2d1f19);--sun:#ffce33;--red:light-dark(#bd2c16,#ff8a70);--leaf:light-dark(#22702f,#8fd98f)}
-:root[data-app=light]{color-scheme:light!important}:root[data-app=dark]{color-scheme:dark!important}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Rubik,"Noto Sans Ethiopic",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3,p,ol,ul{margin:0;padding:0}h1,h2,h3{line-height:1.1;text-wrap:balance}
-button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;min-height:44px;padding:0}
-:focus-visible{outline:3px solid var(--red);outline-offset:2px}
-img{display:block;width:100%;object-fit:cover;background:var(--soft)}
-main{max-width:1000px;margin:auto;padding:0 16px 84px}
-[hidden]{display:none!important}
-.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none;vertical-align:-5px}
-.ib{width:44px;height:44px;border-radius:50%;display:inline-grid;place-items:center;background:var(--soft);flex:none}
-.meta{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:center}.meta .i{width:15px;height:15px;vertical-align:-2px;margin-right:3px}
-select,textarea{font:inherit;color:inherit;background:var(--soft);border:0;border-radius:14px;min-height:46px;padding:0 10px;width:100%}textarea{padding:12px 14px;min-height:150px;resize:vertical}
-.top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 0 4px}.top h1{font-size:28px;padding:0!important;flex:1}
-.big{background:var(--sun);color:#26150e;font-weight:700;border-radius:14px;padding:12px 20px;min-height:52px}
-input{font:inherit;color:inherit;background:var(--soft);border:0;border-radius:14px;min-height:46px;padding:0 14px;width:100%}
-.tile{display:grid;place-items:center;text-align:center;color:#fff;background:var(--c);font:800 28px/1.15 "Noto Sans Ethiopic",sans-serif;padding:16px 8px;overflow:hidden;position:relative}
-.tile::after{content:"";position:absolute;inset:auto 0 0;height:16px;background:conic-gradient(from 45deg at 50% 50%,#ffce33 25%,#0000 0 50%,#ffce33 0 75%,#0000 0) 0 0/16px 16px}
-h1.t{font-size:32px;padding:18px 0 4px}.dim{color:var(--dim)}.link{color:var(--red);font-weight:500}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style></head><body>
+<link rel="stylesheet" href="style.css">
+</head><body>
 <!-- Icons: Lucide, ISC license -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-cooking-pot" viewBox="0 0 24 24"><path d="M2 12h20" /> <path d="M20 12v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8" /> <path d="m4 8 16-4" /> <path d="m8.86 6.78-.45-1.81a2 2 0 0 1 1.45-2.43l1.94-.48a2 2 0 0 1 2.43 1.46l.45 1.8" /></symbol>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" /></symbol>
+<symbol id="i-house" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /> <path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" /> <circle cx="12" cy="7" r="4" /></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><rect x="14" y="4" width="4" height="16" rx="1" /> <rect x="6" y="4" width="4" height="16" rx="1" /></symbol>
+<symbol id="i-skip-back" viewBox="0 0 24 24"><polygon points="19 20 9 12 19 4 19 20" /> <line x1="5" x2="5" y1="19" y2="5" /></symbol>
+<symbol id="i-skip-forward" viewBox="0 0 24 24"><polygon points="5 4 15 12 5 20 5 4" /> <line x1="19" x2="19" y1="5" y2="19" /></symbol>
+<symbol id="i-cooking-pot" viewBox="0 0 24 24"><path d="M2 12h20" /> <path d="M20 12v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8" /> <path d="m4 8 16-4" /> <path d="m8.86 6.78-.45-1.81a2 2 0 0 1 1.45-2.43l1.94-.48a2 2 0 0 1 2.43 1.46l.45 1.8" /></symbol>
 <symbol id="i-calendar-range" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="4" rx="2" /> <path d="M16 2v4" /> <path d="M3 10h18" /> <path d="M8 2v4" /> <path d="M17 14h-6" /> <path d="M13 18H7" /> <path d="M7 14h.01" /> <path d="M17 18h.01" /></symbol>
 <symbol id="i-calendar-days" viewBox="0 0 24 24"><path d="M8 2v4" /> <path d="M16 2v4" /> <rect width="18" height="18" x="3" y="4" rx="2" /> <path d="M3 10h18" /> <path d="M8 14h.01" /> <path d="M12 14h.01" /> <path d="M16 14h.01" /> <path d="M8 18h.01" /> <path d="M12 18h.01" /> <path d="M16 18h.01" /></symbol>
 <symbol id="i-shopping-cart" viewBox="0 0 24 24"><circle cx="8" cy="21" r="1" /> <circle cx="19" cy="21" r="1" /> <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12" /></symbol>
@@ -64,224 +45,117 @@ h1.t{font-size:32px;padding:18px 0 4px}.dim{color:var(--dim)}.link{color:var(--r
 <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <circle cx="9" cy="7" r="4" /> <path d="M22 21v-2a4 4 0 0 0-3-3.87" /> <path d="M16 3.13a4 4 0 0 1 0 7.75" /></symbol>
 </svg>
 <main id="home">
-<style>
-#home header{display:flex;gap:6px;align-items:center;padding:8px 0}
-#home h1{font-size:23px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#eat{background:var(--soft);border-radius:22px;padding:0 12px;font-weight:500;font-size:15px;white-space:nowrap}#eat .i{width:17px;height:17px;vertical-align:-3px;margin-right:3px}
-#hero{position:relative;display:block;width:calc(100% + 32px);margin:0 -16px;text-align:left}
-#hero .ph{height:min(42vh,400px)}
-#hero>div:last-child{background:var(--sun);color:#26150e;padding:12px 16px}
-#hero .tile{font-size:72px}#home{position:relative}#q{margin:0 0 10px}#none{padding:20px 0}
-#fastnote{display:block;width:calc(100% + 32px);margin:0 -16px;background:var(--leaf);color:var(--bg);text-align:left;padding:8px 16px;font-weight:500}
-#hero h2{font-size:29px}
-.row{display:flex;gap:8px;overflow-x:auto;padding:12px 0;scrollbar-width:none}
-.row button{flex:none;background:var(--soft);border-radius:22px;padding:0 16px;font-weight:500}
-.row [aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:22px 12px;align-items:start}
-.grid button{text-align:left;display:block}
-.grid .ph{aspect-ratio:1;border-radius:16px;margin-bottom:8px}
-.grid h3{font-size:17px;font-weight:500}
-.grid p{font-size:14px;color:var(--dim)}
-.grid b{font-weight:500;color:var(--leaf)}.grid b.no{color:var(--red)}
-</style>
-<header><h1>Cook Up</h1><button id="eat" aria-label="Calories today"></button><button class="ib" id="sopen" aria-label="Search"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg></button><button class="ib" data-go="new" aria-label="Add a recipe"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></button><button class="ib" data-go="options" aria-label="Settings"><svg class="i" aria-hidden="true"><use href="#i-settings"/></svg></button></header>
-<input id="q" hidden type="search" placeholder="Search 50 meals or an ingredient" aria-label="Search meals"><button id="fastnote" hidden></button><button id="hero"></button><div id="none" class="dim" hidden>No meal matches that search. Try an ingredient, such as tomato.</div>
+<div class="top"><h1>What can I cook?</h1><button class="ib" data-fgo="10" aria-label="Favorites"><svg class="i" aria-hidden="true"><use href="#i-heart"/></svg></button><button class="ib" data-go="new" aria-label="Add a recipe"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></button></div>
+<div class="find"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg><input id="q" type="search" aria-label="Search meals"></div>
 <div class="row" id="filters"></div>
+<button id="fastnote" hidden></button><button id="hero"></button>
+<button id="eat" data-go="today"></button>
+<div id="browse"><div class="h"><h2>Browse</h2></div><div id="cats"></div></div>
+<div class="h"><h2 id="gt"></h2></div><div id="none" class="dim" hidden></div>
 <div class="grid" id="grid"></div>
 </main>
 
+<main id="today" hidden>
+<div class="top"><button class="ib" id="tback" aria-label="Back"><svg class="i" aria-hidden="true"><use href="#i-arrow-left"/></svg></button><h1>Eaten today</h1></div>
+<div id="dial"></div><div id="mac"></div>
+<div class="h"><h2>Meals</h2></div><div id="dlist"></div>
+<p class="note">These are estimates from USDA food values. You can set a daily goal in Profile.</p>
+</main>
+
 <main id="week" hidden>
-<style>
-.bar2{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:10px 0}
-.bar2 button{background:var(--soft);border-radius:22px;padding:0 16px;font-weight:500}
-.day{padding:12px 0;border-bottom:1px solid var(--soft)}
-.day header{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:6px}
-.day h2{font-size:19px}.day.now h2{background:var(--sun);color:#26150e;padding:4px 10px;border-radius:8px}
-.day header span{font-size:14px;color:var(--dim);text-align:right}.fd{color:var(--leaf)!important;font-weight:500}
-.slots{display:grid;grid-template-columns:1fr}.slots.none{grid-template-columns:1fr 1fr}
-.slot{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center}
-.slot .add{text-align:left;color:var(--red);font-weight:500}
-.slot .rm{color:var(--dim);width:44px}
-@media(min-width:760px){.slots{grid-template-columns:1fr 1fr;gap:20px}}
-</style>
-<div class="top"><h1>My week</h1><button class="ib" id="wprev" aria-label="Previous week"><svg class="i" aria-hidden="true"><use href="#i-chevron-left"/></svg></button><button class="ib" id="wnext" aria-label="Next week"><svg class="i" aria-hidden="true"><use href="#i-chevron-right"/></svg></button></div><p class="dim"><b id="wname"></b>. <span id="wsum"></span></p>
-<div class="act" style="margin-top:12px"><button class="big" id="fill"><svg class="i" aria-hidden="true"><use href="#i-wand-sparkles"/></svg> Fill my week</button><button class="big alt" id="wshop"><svg class="i" aria-hidden="true"><use href="#i-shopping-cart"/></svg> Shop for it</button></div>
+<div class="top"><h1>Plan</h1></div><div class="tabs"><button data-go="week">Week</button><button data-go="calendar">Calendar</button><button data-go="shopping">Shopping</button></div>
+<div class="sub"><div><b id="wname"></b><div class="dim small" id="wsum"></div></div><span><button class="ib" id="wprev" aria-label="Previous week"><svg class="i" aria-hidden="true"><use href="#i-chevron-left"/></svg></button><button class="ib" id="wnext" aria-label="Next week"><svg class="i" aria-hidden="true"><use href="#i-chevron-right"/></svg></button></span></div>
+<div class="act"><button class="big" id="fill"><svg class="i" aria-hidden="true"><use href="#i-wand-sparkles"/></svg> Fill my week</button><button class="big alt" id="wshop"><svg class="i" aria-hidden="true"><use href="#i-shopping-cart"/></svg> Shop for it</button></div>
 <div id="days"></div><button class="link" id="wclear">Clear this week</button>
 </main>
 
 <main id="calendar" hidden>
-<style>
-#cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:8px}
-#cal span{font-size:13px;color:var(--dim);text-align:center}
-#cal button{position:relative;border-radius:10px;background:var(--soft);min-height:58px;line-height:1.15;font-weight:500;font-size:17px}
-#cal small{display:block;font-size:13px;font-weight:400}
-#cal .fa{background:light-dark(#d9ecd9,#234527)}#cal .h{background:var(--red);color:var(--bg)}
-#cal .now{outline:3px solid var(--sun)}#cal [aria-pressed=true]{background:var(--ink);color:var(--bg)}
-#cal .m::after{content:"";position:absolute;top:5px;right:5px;width:8px;height:8px;border-radius:50%;background:var(--sun);box-shadow:0 0 0 1px #26150e}
-.key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;margin:12px 0}.key i{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:6px;vertical-align:-2px}
-.chk{display:flex;align-items:center;gap:10px;min-height:44px}.chk input{width:22px;min-height:22px;accent-color:var(--red)}
-#cday h2{font-size:22px;margin-top:14px}
-</style>
-<div class="top"><h1 id="cname"></h1><button class="ib" id="cprev" aria-label="Previous month"><svg class="i" aria-hidden="true"><use href="#i-chevron-left"/></svg></button><button class="ib" id="cnext" aria-label="Next month"><svg class="i" aria-hidden="true"><use href="#i-chevron-right"/></svg></button></div><p class="dim" id="cet" lang="am"></p>
+<div class="top"><h1>Plan</h1></div><div class="tabs"><button data-go="week">Week</button><button data-go="calendar">Calendar</button><button data-go="shopping">Shopping</button></div>
+<div class="sub"><div><b id="cname"></b><div class="dim small" id="cet" lang="am"></div></div><span><button class="ib" id="cprev" aria-label="Previous month"><svg class="i" aria-hidden="true"><use href="#i-chevron-left"/></svg></button><button class="ib" id="cnext" aria-label="Next month"><svg class="i" aria-hidden="true"><use href="#i-chevron-right"/></svg></button></span></div>
 <div id="cal"></div>
-<div class="key"><span><i style="background:light-dark(#d9ecd9,#234527)"></i>Fasting day</span><span><i style="background:var(--red)"></i>Holiday</span><span><i style="background:var(--sun);border-radius:50%"></i>Meal planned</span></div>
+<div class="key"><span><i style="background:light-dark(#cfe5cd,#2a4d36)"></i>Fasting day</span><span><i style="background:var(--red)"></i>Holiday</span><span><i style="background:var(--sun);border-radius:50%"></i>Meal planned</span></div>
 <div id="cday"></div>
-<p class="dim" style="font-size:14px">The small number is the Ethiopian date. Fasting days follow the usual church rules; check with your church if you are unsure. Muslim holidays are not included, because they depend on the moon. You can turn fasting days off in Settings.</p>
+<p class="dim small">The small number is the Ethiopian date. Fasting days follow the usual church rules; check with your church if you are unsure. Muslim holidays are not included, because they depend on the moon. You can turn fasting days off in Profile.</p>
 </main>
 
 <main id="shopping" hidden>
-<style>
-#shopping h2{font-size:18px;margin:20px 0 4px}
-.total{display:grid;grid-template-columns:1fr 1fr;background:var(--sun);color:#26150e;margin:12px -16px;padding:14px 16px}.total b{display:block;font-size:26px;line-height:1.1}.total span{font-size:14px}
-.it{display:grid;grid-template-columns:auto 1fr 108px;gap:12px;align-items:center;border-bottom:1px solid var(--soft);padding:6px 0}
-.it input[type=checkbox]{width:28px;height:28px;min-height:28px;accent-color:var(--red)}
-.it label{line-height:1.25}.it small{display:block;font-size:13px;color:var(--dim)}.it.ok label{text-decoration:line-through;color:var(--dim)}
-#addf{display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:12px}#addf .big{min-height:46px;padding:0 20px}
-</style>
-<div class="top"><h1>Shopping list</h1><button class="ib" id="scopy" aria-label="Copy list"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg></button><button class="ib" id="sdone" aria-label="Remove ticked items"><svg class="i" aria-hidden="true"><use href="#i-trash-2"/></svg></button></div><p class="dim">Tick what you buy and it moves into your kitchen.</p>
+<div class="top"><h1>Plan</h1><button class="ib" id="scopy" aria-label="Copy list"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg></button><button class="ib" id="sdone" aria-label="Remove ticked items"><svg class="i" aria-hidden="true"><use href="#i-trash-2"/></svg></button></div><div class="tabs"><button data-go="week">Week</button><button data-go="calendar">Calendar</button><button data-go="shopping">Shopping</button></div>
 <div class="total"><div><b id="spent"></b><span>in your basket</span></div><div><b id="left"></b><span>still to buy</span></div></div>
 <form id="addf"><input id="addi" placeholder="Add an item" aria-label="Add an item" maxlength="40" autocomplete="off"><button class="big" aria-label="Add"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></button></form>
+<p class="dim small" id="smsg" role="status" style="margin-top:10px">Tick what you buy and it moves into your kitchen.</p>
 <div id="slist"></div>
-<p class="dim" id="smsg" role="status"></p>
 </main>
 
 <main id="kitchen" hidden>
-<style>
-#kitchen h2{font-size:18px;margin:22px 0 10px}
-#kitchen>p{color:var(--dim)}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips button{background:var(--soft);border-radius:14px;padding:6px 12px;text-align:left;line-height:1.25}
-.chips small{display:block;font-size:13px;color:var(--dim)}
-.chips [aria-pressed=true]{background:var(--sun);color:#26150e}.chips [aria-pressed=true] small{color:#5c4310}
-#strip{display:flex;gap:8px;overflow-x:auto;padding:14px 0 2px;scrollbar-width:none}
-#strip .ph{width:76px;height:76px;border-radius:14px}
-#strip .tile{font-size:14px;padding:4px}#strip .tile::after{height:8px;background-size:8px 8px}
-#strip button{flex:none}
-#clear{color:var(--red);font-weight:500;margin-top:18px}
-</style>
-<div class="top"><h1>My kitchen</h1><button class="ib" id="inew" aria-label="Add a new ingredient"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></button><button class="ib" data-go="options" aria-label="Settings"><svg class="i" aria-hidden="true"><use href="#i-settings"/></svg></button></div><p>Tap what you have at home. <span id="count"></span></p>
-<div id="strip"></div><div id="groups"></div>
-<p style="margin-top:22px">Salt, pepper and water are assumed.</p>
-<button id="clear">Clear everything</button>
+<div class="top"><h1>My kitchen</h1><button class="ib" id="inew" aria-label="Add a new ingredient"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></button></div>
+<div id="ready"></div><div id="strip"></div>
+<div class="find"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg><input id="kq" type="search" placeholder="Find an ingredient" aria-label="Find an ingredient"></div>
+<div id="groups"></div>
+<p class="note">Salt, pepper and water are assumed.</p>
+<button class="link" id="clear">Clear everything</button>
 </main>
 
 <main id="recipe" hidden>
-<style>
-#recipe>.pic{position:relative;margin:0 -16px}
-.pic .ph{height:min(44vh,460px)}
-.pic .tile{font-size:64px}
-#photo{position:absolute;right:16px;bottom:16px;background:var(--bg);border-radius:22px;padding:0 14px;font-weight:500;min-height:44px;display:flex;align-items:center;gap:8px;cursor:pointer}#photo:focus-within{outline:3px solid var(--red)}#photo input{position:absolute;opacity:0;width:1px;min-height:1px;padding:0}
-#toshop{margin-top:12px;font-weight:500;color:var(--red)}
-#back{position:absolute;left:16px;top:12px;background:var(--bg)}#own{position:absolute;right:16px;top:12px}#own .ib{background:var(--bg)}#rdel.sure{width:auto;border-radius:22px;padding:0 14px;color:var(--red)}
-#recipe h1{font-size:34px;padding:20px 0 6px}
-#recipe h2{font-size:22px;margin:28px 0 8px}
-.facts{display:grid;grid-template-columns:repeat(4,1fr);margin:18px -16px 0;background:var(--sun);color:#26150e;padding:14px 8px;text-align:center}
-.facts b{display:block;font-size:22px;line-height:1.15}.facts span{font-size:13px}
-.head{display:flex;justify-content:space-between;align-items:end}
-.step{display:flex;align-items:center;gap:12px}.step button{width:44px;background:var(--soft);border-radius:22px;font-size:20px}
-#ings{list-style:none}
-#ings li{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;min-height:48px;border-bottom:1px solid var(--soft)}
-#ings small{color:var(--dim);font-size:14px}
-#ings button{color:var(--red);font-size:14px;font-weight:500}
-#ings i{font-style:normal;font-size:14px;color:var(--leaf)}
-#steps{padding-left:26px}#steps li{padding:8px 0 8px 6px;max-width:64ch}#steps li::marker{font-weight:700;color:var(--red)}
-.act{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:24px}
-.act .alt{background:var(--soft);color:var(--ink)}
-.note{color:var(--dim);font-size:14px;margin-top:14px}
-@media(min-width:760px){.cols{display:grid;grid-template-columns:5fr 7fr;gap:40px}}
-</style>
-<div class="pic"><div id="rpic"></div><button id="back" class="ib" aria-label="Back"><svg class="i" aria-hidden="true"><use href="#i-arrow-left"/></svg></button><span id="own" hidden><button class="ib" id="redit" aria-label="Edit recipe"><svg class="i" aria-hidden="true"><use href="#i-pencil"/></svg></button> <button class="ib" id="rdel" aria-label="Delete recipe"><svg class="i" aria-hidden="true"><use href="#i-trash-2"/></svg></button></span><label id="photo"><svg class="i" aria-hidden="true"><use href="#i-camera"/></svg><span id="plabel">Add photo</span><input type="file" id="pfile" accept="image/*"></label></div>
-<h1 id="rname"></h1><p id="rtext"></p>
+<div class="pic"><div id="rpic"></div><button id="back" class="ib" aria-label="Back"><svg class="i" aria-hidden="true"><use href="#i-arrow-left"/></svg></button><div id="tools"><button class="ib" id="redit" aria-label="Edit recipe"><svg class="i" aria-hidden="true"><use href="#i-pencil"/></svg></button><button class="ib" id="rdel" aria-label="Delete recipe"></button><button class="ib fav" id="rfav" aria-label="Favorite"><svg class="i" aria-hidden="true"><use href="#i-heart"/></svg></button></div><label id="photo"><svg class="i" aria-hidden="true"><use href="#i-camera"/></svg><span id="plabel">Add photo</span><input type="file" id="pfile" accept="image/*"></label></div>
+<div class="sheet"><h1 id="rname"></h1><p id="rtext" class="dim"></p>
 <div class="facts" id="facts"></div>
 <div class="cols"><section>
 <div class="head"><h2>Ingredients</h2><div class="step"><button id="less" aria-label="Fewer servings">−</button><span id="serv"></span><button id="more" aria-label="More servings">+</button></div></div>
-<ul id="ings"></ul><button id="toshop"></button></section>
-<section><h2>Steps</h2><ol id="steps"></ol>
-<div class="act"><button class="big" id="start"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg> Start cooking</button><button class="big alt" id="ate"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg> I ate this</button></div>
-<div class="act" style="margin-top:10px"><button class="big alt" id="toplan" style="grid-column:1/-1"><svg class="i" aria-hidden="true"><use href="#i-calendar-range"/></svg> Add to my week</button></div>
-<p class="note"><span id="unk"></span>Calories and protein are estimates per serving, added up from standard values for each ingredient. Your portions and oil can change them.</p></section></div>
+<ul id="ings"></ul><button class="big alt" id="toshop"></button></section>
+<section><div class="head"><h2>Steps</h2></div><ol id="steps"></ol></section></div>
+<div class="act"><button class="big alt" id="ate"></button><button class="big alt" id="toplan"><svg class="i" aria-hidden="true"><use href="#i-calendar-range"/></svg> Add to my week</button></div>
+<p class="note"><span id="unk"></span>Calories, protein, carbs and fat are estimates per serving, added up from USDA food values for each ingredient. Injera, shiro and berbere are not in that database, so they use the closest food. Your portions and oil can change the numbers.</p>
+<button class="big" id="start"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg> Start cooking</button></div>
 </main>
 
 <main id="new" hidden>
-<style>
-.f{display:block;margin-top:14px;font-weight:500}.f>*{margin-top:5px;font-weight:400}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.fr{display:grid;grid-template-columns:1fr 66px 84px 40px;gap:6px;margin-top:8px;align-items:center}.fr button{color:var(--dim)}.fr input{padding:0 8px}
-.tog{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.tog label{display:flex;align-items:center;gap:10px;background:var(--soft);border-radius:14px;padding:0 14px;min-height:46px;cursor:pointer}
-[type=checkbox]{accent-color:var(--red)}.tog input{width:20px;min-height:20px}
-.err{color:var(--red);font-weight:500;margin-top:12px}#fsave{width:100%;margin-top:14px}
-</style>
 <div class="top"><button class="ib" id="nback" aria-label="Back"><svg class="i" aria-hidden="true"><use href="#i-arrow-left"/></svg></button><h1 id="ftitle">New recipe</h1></div>
 <label class="f">Name<input id="fn" maxlength="50" placeholder="Special firfir" autocomplete="off"></label>
-<div class="two"><label class="f">Amharic name<input id="fam" maxlength="30" placeholder="Optional" autocomplete="off"></label><label class="f">Photo<span id="fphoto" style="position:relative;display:flex;align-items:center;gap:8px;background:var(--soft);border-radius:14px;min-height:46px;padding:0 14px;cursor:pointer"><svg class="i" aria-hidden="true"><use href="#i-camera"/></svg><span id="fpl">Choose</span><input type="file" accept="image/*" id="fpf" style="position:absolute;opacity:0;inset:0;height:100%"></span></label></div>
+<div class="two"><label class="f">Amharic name<input id="fam" maxlength="30" placeholder="Optional" autocomplete="off"></label><label class="f">Photo<span id="fphoto"><svg class="i" aria-hidden="true"><use href="#i-camera"/></svg><span id="fpl">Choose</span><input type="file" accept="image/*" id="fpf"></span></label></div>
 <label class="f">Short description<input id="fd" maxlength="120" placeholder="Optional" autocomplete="off"></label>
 <div class="two"><label class="f">Minutes<input id="ft" type="number" min="1" max="999" inputmode="numeric"></label><label class="f">Serves<input id="fs" type="number" min="1" max="30" inputmode="numeric"></label></div>
 <div class="tog"><label><input type="checkbox" id="fb">Breakfast</label><label><input type="checkbox" id="fx">Side or snack</label></div>
-<h2 style="font-size:20px;margin-top:24px">Ingredients</h2><div id="frows"></div>
-<div class="bar2" style="justify-content:start"><button id="frow"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg> Add line</button><button id="fing">New ingredient</button></div>
+<div class="h"><h2>Ingredients</h2></div><div id="frows"></div>
+<div class="pair"><button id="frow"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg> Add line</button><button id="fing">New ingredient</button></div>
 <label class="f">Steps<textarea id="fp" placeholder="Chop the onion and tomato.&#10;Fry the onion for 5 min.&#10;Add the injera and serve."></textarea></label>
 <p class="dim" style="font-size:14px;margin-top:6px">One step on each line. If you write a time, such as "5 min", that step gets a timer.</p>
 <p class="err" id="ferr" role="alert"></p><button class="big" id="fsave">Save recipe</button>
 </main>
 
 <main id="options" hidden>
-<style>
-#options h2{font-size:18px;margin:24px 0 8px}
-.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.seg button{background:var(--soft);border-radius:14px;padding:12px 4px;font-weight:500;display:grid;justify-items:center;gap:6px}.seg [aria-pressed=true]{background:var(--sun);color:#26150e}
-.opt{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;min-height:56px;border-bottom:1px solid var(--soft)}.opt small{display:block;color:var(--dim);font-size:14px;line-height:1.35}.opt input[type=checkbox]{width:28px;min-height:28px}
-.mine button{display:grid;grid-template-columns:1fr auto;width:100%;text-align:left;align-items:center;min-height:50px;border-bottom:1px solid var(--soft)}.mine small{color:var(--dim);font-size:14px}
-</style>
-<div class="top"><button class="ib" id="oback" aria-label="Back"><svg class="i" aria-hidden="true"><use href="#i-arrow-left"/></svg></button><h1>Settings</h1></div>
+<div class="top"><h1>Profile</h1></div>
+<h2>Favorites</h2><div class="box mine" id="favs"></div>
+<h2>My recipes and ingredients</h2><div class="box mine" id="mine"></div>
+<div class="act"><button class="big" data-go="new"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg> Recipe</button><button class="big alt" id="oing"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg> Ingredient</button></div>
 <h2>Theme</h2><div class="seg" id="theme"><button data-t="auto"><svg class="i" aria-hidden="true"><use href="#i-smartphone"/></svg>Same as phone</button><button data-t="light"><svg class="i" aria-hidden="true"><use href="#i-sun"/></svg>Light</button><button data-t="dark"><svg class="i" aria-hidden="true"><use href="#i-moon"/></svg>Dark</button></div>
-<h2>Cooking</h2>
-<div class="opt"><label for="ppl">People at home<small>Recipes open with amounts for this many. Leave empty to use each recipe's own number.</small></label><input id="ppl" type="number" min="1" max="12" inputmode="numeric" style="width:76px"></div>
-<label class="opt"><span>Orthodox fasting days<small>Show them in the calendar and plan fasting meals for them</small></span><input type="checkbox" id="fastset"></label>
-<h2>My recipes and ingredients</h2><div class="mine" id="mine"></div>
-<div class="act" style="margin-top:14px"><button class="big" data-go="new"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg> Recipe</button><button class="big alt" id="oing"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg> Ingredient</button></div>
-<h2>Share or back up</h2><p class="dim" style="font-size:14px">Copy your recipes as text and send them to a friend or yourself. They paste the text here to add them. Photos are not included.</p>
-<div class="act" style="margin-top:10px"><button class="big alt" id="ocopy"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg> Copy mine</button><button class="big alt" id="opaste"><svg class="i" aria-hidden="true"><use href="#i-clipboard-paste"/></svg> Add copied</button></div>
+<h2>Cooking and food</h2><div class="box">
+<div class="opt"><label for="ppl">People at home<small>Recipes open with amounts for this many. Leave empty to use each recipe's own number.</small></label><input id="ppl" type="number" min="1" max="12" inputmode="numeric"></div>
+<div class="opt"><label for="goal">Daily calorie goal<small>Optional, from 1,200 to 5,000. A health worker can help you choose.</small></label><input id="goal" type="number" min="1200" max="5000" step="50" inputmode="numeric"></div>
+<label class="opt"><span>Orthodox fasting days<small>Show them in the calendar and suggest fasting meals on them</small></span><input type="checkbox" id="fastset"></label></div>
+<h2>Share or back up</h2><p class="dim small">Copy your recipes as text and send them to a friend or yourself. They paste the text here to add them. Photos are not included.</p>
+<div class="act"><button class="big alt" id="ocopy"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg> Copy mine</button><button class="big alt" id="opaste"><svg class="i" aria-hidden="true"><use href="#i-clipboard-paste"/></svg> Add copied</button></div>
 <div id="pbox" hidden><label class="f">Paste the text here<textarea id="ptext"></textarea></label><button class="big" id="padd" style="margin-top:10px">Add these recipes</button></div>
 <p class="err" id="omsg" role="status"></p>
-<h2>Start again</h2><p class="dim" style="font-size:14px">Deletes your kitchen, plans, list, photos and your own recipes from this phone.</p><button class="link" id="reset">Delete everything</button>
+<h2>Start again</h2><p class="dim small">Deletes your kitchen, plans, list, favorites, photos and your own recipes from this phone.</p><button class="link" id="reset">Delete everything</button>
 </main>
 
-<nav id="nav">
-<style>
-#nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--soft);display:flex;justify-content:space-around;gap:4px;padding:5px 12px calc(5px + env(safe-area-inset-bottom,0px))}
-#nav button{border-radius:24px;font-weight:500;font-size:15px;min-height:46px;min-width:52px;padding:0 14px;display:flex;align-items:center;justify-content:center;gap:8px}
-#nav button:not([aria-current]) span{display:none}
-#nav [aria-current=page]{background:var(--sun);color:#26150e}
-dialog{border:0;padding:0;color:var(--ink);background:var(--bg)}
-#cook{width:100%;height:100%;max-width:none;max-height:none}
-#cook[open]{display:flex;flex-direction:column}
-#cook .ph{height:34vh}#cook .tile{font-size:56px}
-#pick{width:min(560px,100vw);height:min(760px,92vh);max-width:none;border-radius:20px;padding:18px}#pick[open]{display:flex;flex-direction:column;gap:10px}#pick::backdrop{background:#0009}#pick h2{font-size:22px}#plist{overflow:auto;flex:1}
-.li{display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:center;width:100%;text-align:left;padding:7px 0}.li .ph{width:64px;height:64px;border-radius:12px}.li .tile{font-size:13px;padding:4px}.li .tile::after{height:8px;background-size:8px 8px}.li b{font-weight:500;display:block;line-height:1.25}.li small{font-size:14px;color:var(--dim)}
-#cook .in{flex:1;overflow:auto;padding:20px;max-width:700px;width:100%;margin:auto}
-#cook p.t{font-size:25px;line-height:1.35;margin-top:8px}
-#cook .bar{height:6px;background:var(--soft)}#cook .bar i{display:block;height:100%;background:var(--red)}
-#cook .act{padding:0 20px 20px;margin:0 auto;max-width:700px;width:100%}
-#timer{margin-top:20px;background:var(--soft);border-radius:14px;padding:10px 20px;font-size:20px;font-weight:700;font-variant-numeric:tabular-nums}
-#timer.done{background:var(--red);color:var(--bg)}
-#x{position:absolute;right:16px;top:12px;background:var(--bg)}
-#day{width:min(420px,92vw);border-radius:20px;padding:22px}#day::backdrop{background:#0009}
-#day li{display:flex;justify-content:space-between;align-items:center;gap:10px;list-style:none;border-bottom:1px solid var(--soft)}
-#day li button{color:var(--red);font-weight:500}#day h2{font-size:26px;margin-bottom:12px}#day .big{width:100%;margin-top:18px}
-</style>
-<button data-go="home" aria-label="Cook"><svg class="i" aria-hidden="true"><use href="#i-cooking-pot"/></svg><span>Cook</span></button><button data-go="week" aria-label="Week"><svg class="i" aria-hidden="true"><use href="#i-utensils"/></svg><span>Week</span></button><button data-go="calendar" aria-label="Calendar"><svg class="i" aria-hidden="true"><use href="#i-calendar-days"/></svg><span>Calendar</span></button><button data-go="shopping" aria-label="Shop"><svg class="i" aria-hidden="true"><use href="#i-shopping-cart"/></svg><span>Shop</span></button><button data-go="kitchen" aria-label="Kitchen"><svg class="i" aria-hidden="true"><use href="#i-refrigerator"/></svg><span>Kitchen</span></button></nav>
+<nav id="nav" aria-label="Main"><button data-go="home"><svg class="i" aria-hidden="true"><use href="#i-house"/></svg>Home</button><button data-go="kitchen"><svg class="i" aria-hidden="true"><use href="#i-refrigerator"/></svg>Kitchen</button><button data-go="plan"><svg class="i" aria-hidden="true"><use href="#i-calendar-days"/></svg>Plan</button><button data-go="options"><svg class="i" aria-hidden="true"><use href="#i-user"/></svg>Profile</button></nav>
 
-<dialog id="cook" aria-label="Cooking steps"><div id="cpic"></div><button id="x" class="ib" aria-label="Close"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button><div class="bar"><i id="cbar"></i></div>
-<div class="in"><b id="cnum"></b><p class="t" id="ctext"></p><button id="timer"></button></div>
-<div class="act"><button class="big alt" id="prev">Previous</button><button class="big" id="next"></button></div></dialog>
+<dialog id="cook" aria-label="Cooking steps"><div id="cpic"></div><button id="x" class="ib" aria-label="Close"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button><div id="cbar" aria-hidden="true"></div>
+<div class="in"><div class="dim" id="cnum"></div><p id="ctext"></p><div id="clock"></div><button id="again" hidden>Start the timer again</button></div>
+<div class="ctl"><button class="ib" id="prev" aria-label="Previous step"><svg class="i" aria-hidden="true"><use href="#i-skip-back"/></svg></button><button class="big" id="mid"></button><button class="ib" id="next" aria-label="Next step"><svg class="i" aria-hidden="true"><use href="#i-skip-forward"/></svg></button></div></dialog>
+<dialog id="hello" aria-labelledby="ht"><div class="art"><img src="img/shakshouka.jpg" alt=""></div><div class="band"></div><div class="tx"><h1 id="ht">Cook with what you have</h1><p>Tell us what is in your kitchen. We show you the meals you can make right now.</p><p>We ticked some common foods for you. Tap any to change it.</p><button class="big" id="hgo">Open my kitchen</button></div></dialog>
 <dialog id="pick" aria-label="Choose a meal"><h2 id="ptitle"></h2><input id="pq" type="search" placeholder="Search meals" aria-label="Search meals to plan"><div id="plist"></div><button class="big" id="pclose">Close</button></dialog>
-<dialog id="ingd" aria-labelledby="ih"><style>#ingd{width:min(440px,94vw);border-radius:20px;padding:20px}#ingd::backdrop{background:#0009}#ih{font-size:24px}</style><h2 id="ih">New ingredient</h2>
+<dialog id="ingd" aria-labelledby="ih"><h2 id="ih">New ingredient</h2>
 <div class="two"><label class="f">Name<input id="in" maxlength="30" autocomplete="off"></label><label class="f">Amharic name<input id="iam" maxlength="30" placeholder="Optional" autocomplete="off"></label></div>
 <label class="f">Group<select id="ig"></select></label>
 <div class="two"><label class="f">kcal per 100 g<input id="ik" type="number" min="0" max="900" step="any" inputmode="decimal" placeholder="From the label"></label><label class="f">Protein g<input id="ip" type="number" min="0" max="100" step="any" inputmode="decimal" placeholder="Per 100 g"></label></div>
+<div class="two"><label class="f">Carbs g<input id="ic" type="number" min="0" max="100" step="any" inputmode="decimal" placeholder="Per 100 g"></label><label class="f">Fat g<input id="if" type="number" min="0" max="100" step="any" inputmode="decimal" placeholder="Per 100 g"></label></div>
 <div class="tog"><label><input type="checkbox" id="ia">Meat, fish, egg or dairy</label></div>
 <p class="err" id="ierr" role="alert"></p><div class="act" style="margin-top:12px"><button class="big alt" id="icancel">Cancel</button><button class="big" id="isave">Save</button></div><button class="link" id="idel" hidden>Delete this ingredient</button></dialog>
-<dialog id="day" aria-label="Eaten today"><h2 id="dsum"></h2><ul id="dlist"></ul><button class="big" id="dclose">Done</button></dialog>
+
 
 <script src="recipes.js"></script>
 <script src="app.js"></script>
-<script>if("serviceWorker"in navigator&&!window.Capacitor&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js")</script>
+<script>if("serviceWorker"in navigator&&!window.Capacitor&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js").catch(()=>{})</script>
 </body></html>
