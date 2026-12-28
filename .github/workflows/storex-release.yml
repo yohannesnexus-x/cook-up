@@ -58,7 +58,7 @@ jobs:
           name() { if [ -n "$TAG" ]; then echo "${TAG#v}"; else echo "$1-test.$RUN"; fi; }
           packages() { if [ -f yarn.lock ]; then npx --yes yarn install --frozen-lockfile; elif [ -f pnpm-lock.yaml ]; then npx --yes pnpm install --frozen-lockfile; elif [ -f package-lock.json ]; then npm ci; else npm install; fi; }
           gradle_build() {
-            local f; f=$(ls app/build.gradle app/build.gradle.kts 2>/dev/null | head -1)
+            local f=app/build.gradle; [ -f "$f" ] || f=app/build.gradle.kts
             local code ver
             code=$(grep -oP 'versionCode\s*=?\s*\K\d+' "$f" | head -1 || true); ver=$(grep -oP "versionName\s*=?\s*[\"']\K[^\"']+" "$f" | head -1 || true)
             # Each build gets a higher number than the last, or phones would not see it as an update.
