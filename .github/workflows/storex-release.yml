@@ -1,0 +1,114 @@
+# Store X build file. Put it in an Android app's repo as .github/workflows/storex-release.yml
+# The same file fits Kotlin/Java, Flutter, React Native, Expo and Capacitor apps.
+#   Push to main        -> updates the "Test build" release (Test builds in Store X)
+#   Push a tag, v1.2.0  -> makes a new stable release
+# Needs three Actions secrets, added by server/add-signing-keys.sh in the Store-X repo.
+name: Release to Store X
+on:
+  push:
+    branches: [main, master]
+    tags: ['v*']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: storex-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+      - name: Find the app
+        id: app
+        run: |
+          set -euo pipefail
+          files() { git ls-files | grep -vE '(^|/)(node_modules|build|example)/' | grep -E "$1" | awk '{print gsub("/","/"), $0}' | sort -n | cut -d' ' -f2- || true; }
+          KIND=""; DIR=""; JAVA=17
+          for f in $(files '(^|/)pubspec\.yaml$'); do grep -q 'sdk: *flutter' "$f" && { KIND=flutter; DIR=$(dirname "$f"); break; }; done
+          if [ -z "$KIND" ]; then for f in $(files '(^|/)capacitor\.config\.(json|ts|js)$'); do [ -f "$(dirname "$f")/package.json" ] && { KIND=capacitor; DIR=$(dirname "$f"); JAVA=21; break; }; done; fi
+          if [ -z "$KIND" ]; then for f in $(files '(^|/)package\.json$'); do
+            if grep -q '"expo" *:' "$f"; then KIND=expo; DIR=$(dirname "$f"); break; elif grep -q '"react-native" *:' "$f"; then KIND=react-native; DIR=$(dirname "$f"); break; fi; done; fi
+          if [ -z "$KIND" ]; then for f in $(files '(^|/)gradlew$'); do [ -d "$(dirname "$f")/app" ] && { KIND=gradle; DIR=$(dirname "$f"); break; }; done; fi
+          [ -n "$KIND" ] || { echo "::error::No Android app found in this repo"; exit 1; }
+          echo "Found a $KIND app in $DIR"
+          { echo "kind=$KIND"; echo "dir=$DIR"; echo "java=$JAVA"; } >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: ${{ steps.app.outputs.java }}
+      - uses: actions/setup-node@v6
+        if: contains(fromJSON('["capacitor","expo","react-native"]'), steps.app.outputs.kind)
+        with:
+          node-version: 22
+          package-manager-cache: false
+      - uses: subosito/flutter-action@v2
+        if: steps.app.outputs.kind == 'flutter'
+        with:
+          channel: stable
+      - name: Build
+        working-directory: ${{ steps.app.outputs.dir }}
+        env:
+          KIND: ${{ steps.app.outputs.kind }}
+          RUN: ${{ github.run_number }}
+          TAG: ${{ github.ref_type == 'tag' && github.ref_name || '' }}
+        run: |
+          set -euo pipefail
+          name() { if [ -n "$TAG" ]; then echo "${TAG#v}"; else echo "$1-test.$RUN"; fi; }
+          packages() { if [ -f yarn.lock ]; then npx --yes yarn install --frozen-lockfile; elif [ -f pnpm-lock.yaml ]; then npx --yes pnpm install --frozen-lockfile; elif [ -f package-lock.json ]; then npm ci; else npm install; fi; }
+          gradle_build() {
+            local f; f=$(ls app/build.gradle app/build.gradle.kts 2>/dev/null | head -1)
+            local code ver
+            code=$(grep -oP 'versionCode\s*=?\s*\K\d+' "$f" | head -1 || true); ver=$(grep -oP "versionName\s*=?\s*[\"']\K[^\"']+" "$f" | head -1 || true)
+            # Each build gets a higher number than the last, or phones would not see it as an update.
+            sed -i -E "s/(versionCode\s*=?\s*)[0-9]+/\1$(( ${code:-1} + 1000 + RUN ))/; s/(versionName\s*=?\s*)[\"'][^\"']+[\"']/\1\"$(name "${ver:-1.0}")\"/" "$f"
+            grep -E 'versionCode|versionName' "$f" || true
+            chmod +x gradlew && ./gradlew --no-daemon :app:assembleRelease
+          }
+          case "$KIND" in
+            flutter)
+              V=$(grep -oP '^version:\s*\K\S+' pubspec.yaml || echo 1.0.0+1); C=${V#*+}; [[ $C =~ ^[0-9]+$ ]] || C=1
+              flutter build apk --release --build-name "$(name "${V%%+*}")" --build-number $(( C + 1000 + RUN )) ;;
+            capacitor)
+              packages; npm run build --if-present
+              if [ ! -d android ]; then npx cap add android; if grep -q '@capacitor/assets' package.json; then npx capacitor-assets generate --android; fi; fi
+              npx cap sync android; cd android; gradle_build ;;
+            expo) packages; [ -d android ] || npx expo prebuild --platform android --no-install; cd android; gradle_build ;;
+            react-native) packages; cd android; gradle_build ;;
+            gradle) gradle_build ;;
+          esac
+      - name: Sign
+        id: sign
+        env:
+          DIR: ${{ steps.app.outputs.dir }}
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+        run: |
+          set -euo pipefail
+          APK=$(find "$DIR" -path '*/outputs/*' -name '*release*.apk' -not -path '*/node_modules/*' | awk '{print length, $0}' | sort -n | head -1 | cut -d' ' -f2-)
+          [ -n "$APK" ] || { echo "::error::The build made no release APK"; exit 1; }
+          if [ -z "$KEYSTORE_BASE64" ]; then echo "::warning::The app builds, but it has no signing key yet, so nothing was released. Run add-signing-keys.sh from the Store-X repo."; exit 0; fi
+          TOOLS=$(ls -d "$ANDROID_HOME"/build-tools/* | grep -E '/[0-9.]+$' | sort -V | tail -1)
+          KEY="$RUNNER_TEMP/key.p12"; trap 'rm -f "$KEY"' EXIT
+          echo "$KEYSTORE_BASE64" | base64 -d > "$KEY"
+          "$TOOLS/zipalign" -p -f 4 "$APK" "$RUNNER_TEMP/aligned.apk"
+          "$TOOLS/apksigner" sign --ks "$KEY" --ks-key-alias "$KEY_ALIAS" --ks-pass env:KEYSTORE_PASSWORD --out app-release.apk "$RUNNER_TEMP/aligned.apk"
+          "$TOOLS/apksigner" verify --print-certs app-release.apk | head -3
+          echo "signed=yes" >> "$GITHUB_OUTPUT"
+      - name: Publish
+        if: steps.sign.outputs.signed == 'yes'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_type == 'tag' && github.ref_name || '' }}
+        run: |
+          set -euo pipefail
+          if [ -n "$TAG" ]; then
+            EXTRA=""; case "$TAG" in *-*) EXTRA="--prerelease" ;; esac
+            gh release create "$TAG" app-release.apk --title "$TAG" --generate-notes --verify-tag $EXTRA
+          else
+            gh release delete test-build --cleanup-tag --yes 2>/dev/null || true
+            git log -1 --format=%B > notes.txt
+            gh release create test-build app-release.apk --target "$GITHUB_SHA" --prerelease --title "Test build" --notes-file notes.txt
+          fi
