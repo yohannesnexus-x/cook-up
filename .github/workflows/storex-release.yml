@@ -86,7 +86,7 @@ jobs:
             chmod +x gradlew && ./gradlew --no-daemon :app:assemble${FLAVOR^}Release -Pandroid.injected.signing.store.file="$RUNNER_TEMP/temp.jks" -Pandroid.injected.signing.store.password=temporary -Pandroid.injected.signing.key.alias=temp -Pandroid.injected.signing.key.password=temporary
           }
           # A Java folder on somebody's own computer does not exist here.
-          git ls-files | grep -E '(^|/)gradle\.properties$' | xargs -r sed -i '/^ *org\.gradle\.java\.home/d'
+          { git ls-files | grep -E '(^|/)gradle\.properties$' || true; } | xargs -r sed -i '/^ *org\.gradle\.java\.home/d'
           case "$KIND" in
             flutter)
               V=$(grep -oP '^version:\s*\K\S+' pubspec.yaml || echo 1.0.0+1); C=${V#*+}; [[ $C =~ ^[0-9]+$ ]] || C=1
