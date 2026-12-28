@@ -1,6 +1,7 @@
 # Store X build file. Put it in an Android app's repo as .github/workflows/storex-release.yml
 # The same file fits Kotlin/Java, Flutter, React Native, Expo and Capacitor apps.
 #   Push to the main branch -> updates the "Test build" release (Test builds in Store X)
+#   Push to another branch  -> updates that branch's own test build (branch choice in Store X)
 #   Push a tag, v1.2.0      -> makes a new stable release
 # Needs three Actions secrets, added by server/add-signing-keys.sh in the Store-X repo.
 name: Release to Store X
@@ -8,22 +9,30 @@ on:
   push:
     branches: ['**']
     tags: ['v*']
+  delete:
   workflow_dispatch:
+    inputs:
+      branch:
+        description: Branch to build. Empty means the one selected above.
 env:
   # Only for apps with product flavors: the one to release, such as stable.
   FLAVOR: ''
+  # Only for Flutter apps that need a certain version, such as 3.27.1. Empty means the newest.
+  FLUTTER_VERSION: ''
 permissions:
   contents: write
 concurrency:
-  group: storex-${{ github.ref }}
+  group: storex-${{ github.event_name }}-${{ inputs.branch || github.ref }}
   cancel-in-progress: true
 jobs:
   release:
-    if: github.ref_type == 'tag' || github.ref_name == github.event.repository.default_branch
+    if: github.event_name != 'delete'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.branch || github.ref }}
       - name: Find the app
         id: app
         run: |
@@ -51,6 +60,7 @@ jobs:
         if: steps.app.outputs.kind == 'flutter'
         with:
           channel: stable
+          flutter-version: ${{ env.FLUTTER_VERSION }}
       - name: Build
         working-directory: ${{ steps.app.outputs.dir }}
         env:
@@ -61,23 +71,26 @@ jobs:
         run: |
           set -euo pipefail
           name() { if [ -n "$TAG" ]; then echo "${TAG#v}"; else echo "$1-test.$RUN"; fi; }
+          # Every build of every branch gets its own number, higher than the last, or phones would not see an update.
+          number() { if [ "$1" -ge 2000 ]; then echo $(( $1 + 2000 + RUN )); else echo $(( 2000 + RUN )); fi; }
           packages() { if [ -f yarn.lock ]; then npx --yes yarn install --frozen-lockfile; elif [ -f pnpm-lock.yaml ]; then npx --yes pnpm install --frozen-lockfile; elif [ -f package-lock.json ]; then npm ci; else npm install; fi; }
           gradle_build() {
             local f=app/build.gradle; [ -f "$f" ] || f=app/build.gradle.kts
             local code ver
             code=$(grep -oP 'versionCode\s*=?\s*\K\d+' "$f" | head -1 || true); ver=$(grep -oP "versionName\s*=?\s*[\"']\K[^\"']+" "$f" | head -1 || true)
-            # Each build gets a higher number than the last, or phones would not see it as an update.
-            sed -i -E "s/(versionCode\s*=?\s*)[0-9]+/\1$(( ${code:-1} + 1000 + RUN ))/; s/(versionName\s*=?\s*)[\"'][^\"']+[\"']/\1\"$(name "${ver:-1.0}")\"/" "$f"
+            sed -i -E "s/(versionCode\s*=?\s*)[0-9]+/\1$(number "${code:-1}")/; s/(versionName\s*=?\s*)[\"'][^\"']+[\"']/\1\"$(name "${ver:-1.0}")\"/" "$f"
             grep -E 'versionCode|versionName' "$f" || true
             if [ -n "$GOOGLE_SERVICES_JSON" ] && [ ! -f app/google-services.json ]; then echo "$GOOGLE_SERVICES_JSON" | base64 -d > app/google-services.json; fi
             # Any key will do here. The next step signs the app with its real one.
             keytool -genkeypair -keystore "$RUNNER_TEMP/temp.jks" -storepass temporary -keypass temporary -alias temp -keyalg RSA -validity 2 -dname CN=temp 2>/dev/null
             chmod +x gradlew && ./gradlew --no-daemon :app:assemble${FLAVOR^}Release -Pandroid.injected.signing.store.file="$RUNNER_TEMP/temp.jks" -Pandroid.injected.signing.store.password=temporary -Pandroid.injected.signing.key.alias=temp -Pandroid.injected.signing.key.password=temporary
           }
+          # A Java folder on somebody's own computer does not exist here.
+          git ls-files | grep -E '(^|/)gradle\.properties$' | xargs -r sed -i '/^ *org\.gradle\.java\.home/d'
           case "$KIND" in
             flutter)
               V=$(grep -oP '^version:\s*\K\S+' pubspec.yaml || echo 1.0.0+1); C=${V#*+}; [[ $C =~ ^[0-9]+$ ]] || C=1
-              flutter build apk --release ${FLAVOR:+--flavor "$FLAVOR"} --build-name "$(name "${V%%+*}")" --build-number $(( C + 1000 + RUN )) ;;
+              flutter build apk --release ${FLAVOR:+--flavor "$FLAVOR"} --build-name "$(name "${V%%+*}")" --build-number "$(number "$C")" ;;
             capacitor)
               packages; npm run build --if-present
               if [ ! -d android ]; then npx cap add android; if grep -q '@capacitor/assets' package.json; then npx capacitor-assets generate --android; fi; fi
@@ -111,13 +124,28 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ github.ref_type == 'tag' && github.ref_name || '' }}
+          BRANCH: ${{ inputs.branch || github.ref_name }}
+          MAIN: ${{ github.event.repository.default_branch }}
         run: |
           set -euo pipefail
           if [ -n "$TAG" ]; then
             EXTRA=""; case "$TAG" in *-*) EXTRA="--prerelease" ;; esac
             gh release create "$TAG" app-release.apk --title "$TAG" --generate-notes --verify-tag $EXTRA
           else
-            gh release delete test-build --cleanup-tag --yes 2>/dev/null || true
+            # Store X reads the branch name from the title.
+            if [ "$BRANCH" = "$MAIN" ]; then NAME=test-build; TITLE="Test build"; else NAME="test-build-${BRANCH//\//-}"; TITLE="Test build ($BRANCH)"; fi
+            gh release delete "$NAME" --cleanup-tag --yes 2>/dev/null || true
             git log -1 --format=%B > notes.txt
-            gh release create test-build app-release.apk --target "$GITHUB_SHA" --prerelease --title "Test build" --notes-file notes.txt
+            gh release create "$NAME" app-release.apk --target "$(git rev-parse HEAD)" --prerelease --title "$TITLE" --notes-file notes.txt
           fi
+
+  # A deleted branch takes its test build with it.
+  tidy:
+    if: github.event_name == 'delete' && github.event.ref_type == 'branch'
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          BRANCH: ${{ github.event.ref }}
+        run: gh release delete "test-build-${BRANCH//\//-}" --cleanup-tag --yes || true
