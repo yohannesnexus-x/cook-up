@@ -21,6 +21,12 @@ npm start
 
 Then open http://localhost:8080.
 
+## Mint 3 preview
+
+Use Settings → Language to choose English or አማርኛ. The globe on the recipe and cooking screens switches language without restarting the active step or timer. Personal recipes stay in the language you used. Guided illustrations pause or replay independently of timers. With reduced motion enabled, the arrows move through still frames.
+
+This private preview uses the separate Android package `et.cookup.mint3` and its own local storage. Keep the previous installation. To transfer your own recipes and ingredients use Settings → Copy mine in the old app, then Settings → Add copied here. Photos, pantry selections, plans, shopping lists, favorites and meal logs remain in the previous installation.
+
 ## Get the Android app
 
 Every push to `main` builds a test APK on GitHub:
@@ -46,6 +52,9 @@ npx cap open android
 | File | What it is |
 | --- | --- |
 | `www/recipes.js` | Built-in recipes and ingredients |
+| `www/ui-am.js`, `www/languages.css` | Interface translations and layout |
+| `www/catalog-am.js` | Amharic texts keyed by recipe and ingredient IDs |
+| `www/guide.js`, `www/guide.css` | Illustrated cooking steps and motion controls |
 | `www/app.js` | How the app works |
 | `www/index.html` | Pages and styles |
 | `www/img/` | Food photos |
@@ -55,7 +64,8 @@ npx cap open android
 
 1. Add it to `R` in `www/recipes.js`. The comments there explain each field.
 2. Put its photo in `www/img/`, or give it an Amharic name (`am`) and a cover color (`c`).
-3. Run `npm test` to check it, then `npm run build`.
+3. Add a matching entry to `www/catalog-am.js` with the Amharic title, description, waiting time if needed and one instruction per step. Add artwork in `www/guide.js` only where it matches the step.
+4. Run `npm test` to check it, then `npm run build`.
 
 ## Good to know
 
