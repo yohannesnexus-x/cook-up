@@ -1,0 +1,180 @@
+/* The locale controls sit above the image without displacing the cooking steps. */
+.languageSwitch {
+  position: absolute;
+  z-index: 3;
+  left: var(--gutter);
+  min-height: 44px;
+  border-radius: 24px;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  background: var(--pop);
+  box-shadow: var(--lift);
+  padding: 0 12px;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 550;
+}
+.languageSwitch .i {
+  width: 17px;
+  height: 17px;
+}
+#recipeLanguage {
+  bottom: 14px;
+}
+.cookTitle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: -4px 0 6px;
+}
+#cook .cookTitle h2 {
+  margin: 0;
+}
+#cookLanguage {
+  position: static;
+  flex: none;
+  background: var(--glass);
+  border: 1px solid var(--rim);
+}
+@media (max-height: 550px) {
+  #cook .cookTitle h2 {
+    font-size: 16px;
+  }
+  #cookLanguage {
+    font-size: 13px;
+    padding-inline: 9px;
+  }
+  #cookLanguage .i {
+    display: none;
+  }
+}
+
+#languages {
+  grid-template-columns: repeat(2, 1fr);
+}
+#languages button {
+  font-weight: 520;
+  font-size: 16px;
+  min-height: 52px;
+}
+#languages [aria-pressed='true'] {
+  background: var(--emerald);
+  color: white;
+}
+.original {
+  color: var(--leaf);
+  font-size: 14px;
+  line-height: 1.6;
+  margin-block: 10px;
+}
+html[lang='am'] :is(h1, h2, h3, .facts b, #cook h2, #rname, #cmeal, .featureTitle h2) {
+  letter-spacing: normal;
+  line-height: 1.33;
+}
+html[lang='am'] :is(#steps, #rtext, .note, .opt, #upcoming) {
+  line-height: 1.7;
+}
+html[lang='am'] #cook p.t {
+  letter-spacing: normal;
+  line-height: 1.54;
+  font-size: clamp(19px, 5.35vw, 26px);
+}
+html[lang='am'] .card .meta {
+  flex-wrap: wrap;
+  row-gap: 3px;
+}
+html[lang='am'] #hero .meta {
+  gap: 4px 8px;
+  flex-wrap: wrap;
+}
+html[lang='am'] .featureText {
+  gap: 7px;
+}
+html[lang='am'] #hero.longTitle .featureTitle h2 {
+  font-size: clamp(19px, 5.2vw, 30px);
+}
+html[lang='am'] .recipeCta {
+  padding-left: 11px;
+  gap: 6px;
+}
+html[lang='am'] #timer {
+  min-height: 52px;
+}
+html[lang='am'] #nav button {
+  letter-spacing: 0;
+}
+html[lang='am'] .fr {
+  grid-template-columns: 1fr 68px minmax(110px, 32%) 44px;
+}
+@media (max-width: 520px) {
+  html[lang='am'] .fr {
+    grid-template-columns: 1fr 1.8fr 44px;
+  }
+  html[lang='am'] .fr select:first-child {
+    grid-column: 1/4;
+  }
+  html[lang='am'] #nav span {
+    font-size: 11.5px;
+  }
+  html[lang='am'] .facts b {
+    font-size: 16px;
+  }
+  html[lang='am'] .facts span {
+    font-size: 12px;
+  }
+  html[lang='am'] .recipeCta {
+    font-size: 13px;
+  }
+}
+@media (max-width: 365px) {
+  html[lang='am'] #nav span {
+    font-size: 10.5px;
+  }
+  html[lang='am'] .recipeCta .i {
+    display: none;
+  }
+  html[lang='am'] .recipeCta {
+    padding-inline: 10px;
+  }
+  html[lang='am'] .tag {
+    font-size: 12px;
+  }
+  html[lang='am'] .featureTitle h2 {
+    font-size: 23px;
+  }
+  html[lang='am'] .context button {
+    font-size: 12px;
+  }
+  html[lang='am'] .dock .alt {
+    font-size: 13px;
+  }
+  html[lang='am'] #cook p.t {
+    font-size: 18px;
+  }
+  #recipeLanguage,
+  #cookLanguage,
+  #photo {
+    padding-inline: 10px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .languageSwitch {
+    transition: transform 0.15s ease;
+  }
+  .languageSwitch:active {
+    transform: scale(0.96);
+  }
+  #languages button {
+    transition:
+      background-color 0.18s,
+      color 0.18s;
+  }
+}
+@media (orientation: landscape) and (max-height: 550px) {
+  html[lang=am] #cook p.t { font-size: 18px; line-height: 1.45; }
+  #cook .cookTitle { margin-bottom: 0; }
+  #cook #timerBox { margin-top: 10px; }
+}
