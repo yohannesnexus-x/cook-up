@@ -1,14 +1,17 @@
 # Store X build file. Put it in an Android app's repo as .github/workflows/storex-release.yml
 # The same file fits Kotlin/Java, Flutter, React Native, Expo and Capacitor apps.
-#   Push to main        -> updates the "Test build" release (Test builds in Store X)
-#   Push a tag, v1.2.0  -> makes a new stable release
+#   Push to the main branch -> updates the "Test build" release (Test builds in Store X)
+#   Push a tag, v1.2.0      -> makes a new stable release
 # Needs three Actions secrets, added by server/add-signing-keys.sh in the Store-X repo.
 name: Release to Store X
 on:
   push:
-    branches: [main, master]
+    branches: ['**']
     tags: ['v*']
   workflow_dispatch:
+env:
+  # Only for apps with product flavors: the one to release, such as stable.
+  FLAVOR: ''
 permissions:
   contents: write
 concurrency:
@@ -16,6 +19,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   release:
+    if: github.ref_type == 'tag' || github.ref_name == github.event.repository.default_branch
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -68,12 +72,12 @@ jobs:
             if [ -n "$GOOGLE_SERVICES_JSON" ] && [ ! -f app/google-services.json ]; then echo "$GOOGLE_SERVICES_JSON" | base64 -d > app/google-services.json; fi
             # Any key will do here. The next step signs the app with its real one.
             keytool -genkeypair -keystore "$RUNNER_TEMP/temp.jks" -storepass temporary -keypass temporary -alias temp -keyalg RSA -validity 2 -dname CN=temp 2>/dev/null
-            chmod +x gradlew && ./gradlew --no-daemon :app:assembleRelease -Pandroid.injected.signing.store.file="$RUNNER_TEMP/temp.jks" -Pandroid.injected.signing.store.password=temporary -Pandroid.injected.signing.key.alias=temp -Pandroid.injected.signing.key.password=temporary
+            chmod +x gradlew && ./gradlew --no-daemon :app:assemble${FLAVOR^}Release -Pandroid.injected.signing.store.file="$RUNNER_TEMP/temp.jks" -Pandroid.injected.signing.store.password=temporary -Pandroid.injected.signing.key.alias=temp -Pandroid.injected.signing.key.password=temporary
           }
           case "$KIND" in
             flutter)
               V=$(grep -oP '^version:\s*\K\S+' pubspec.yaml || echo 1.0.0+1); C=${V#*+}; [[ $C =~ ^[0-9]+$ ]] || C=1
-              flutter build apk --release --build-name "$(name "${V%%+*}")" --build-number $(( C + 1000 + RUN )) ;;
+              flutter build apk --release ${FLAVOR:+--flavor "$FLAVOR"} --build-name "$(name "${V%%+*}")" --build-number $(( C + 1000 + RUN )) ;;
             capacitor)
               packages; npm run build --if-present
               if [ ! -d android ]; then npx cap add android; if grep -q '@capacitor/assets' package.json; then npx capacitor-assets generate --android; fi; fi
@@ -86,9 +90,10 @@ jobs:
         id: sign
         env:
           DIR: ${{ steps.app.outputs.dir }}
-          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
-          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
-          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 || secrets.SIGNING_KEY_STORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD || secrets.SIGNING_STORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS || secrets.SIGNING_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEYSTORE_BASE64 == '' && secrets.SIGNING_KEY_PASSWORD || '' }}
         run: |
           set -euo pipefail
           APK=$(find "$DIR" -path '*/outputs/*' -name '*release*.apk' -not -path '*/node_modules/*' | awk '{print length, $0}' | sort -n | head -1 | cut -d' ' -f2-)
@@ -98,7 +103,7 @@ jobs:
           KEY="$RUNNER_TEMP/key.p12"; trap 'rm -f "$KEY"' EXIT
           echo "$KEYSTORE_BASE64" | base64 -d > "$KEY"
           "$TOOLS/zipalign" -p -f 4 "$APK" "$RUNNER_TEMP/aligned.apk"
-          "$TOOLS/apksigner" sign --ks "$KEY" --ks-key-alias "$KEY_ALIAS" --ks-pass env:KEYSTORE_PASSWORD --out app-release.apk "$RUNNER_TEMP/aligned.apk"
+          "$TOOLS/apksigner" sign --ks "$KEY" --ks-key-alias "$KEY_ALIAS" --ks-pass env:KEYSTORE_PASSWORD ${KEY_PASSWORD:+--key-pass env:KEY_PASSWORD} --out app-release.apk "$RUNNER_TEMP/aligned.apk"
           "$TOOLS/apksigner" verify --print-certs app-release.apk | head -3
           echo "signed=yes" >> "$GITHUB_OUTPUT"
       - name: Publish
