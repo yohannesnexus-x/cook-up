@@ -72,7 +72,8 @@ jobs:
           set -euo pipefail
           name() { if [ -n "$TAG" ]; then echo "${TAG#v}"; else echo "$1-test.$RUN"; fi; }
           # Every build of every branch gets its own number, higher than the last, or phones would not see an update.
-          number() { if [ "$1" -ge 2000 ]; then echo $(( $1 + 2000 + RUN )); else echo $(( 2000 + RUN )); fi; }
+          # They start at 10000, above what Flutter gives APKs split by processor type (up to 4000 and something).
+          number() { if [ "$1" -ge 10000 ]; then echo $(( $1 + 10000 + RUN )); else echo $(( 10000 + RUN )); fi; }
           packages() { if [ -f yarn.lock ]; then npx --yes yarn install --frozen-lockfile; elif [ -f pnpm-lock.yaml ]; then npx --yes pnpm install --frozen-lockfile; elif [ -f package-lock.json ]; then npm ci; else npm install; fi; }
           gradle_build() {
             local f=app/build.gradle; [ -f "$f" ] || f=app/build.gradle.kts
