@@ -3,13 +3,19 @@
 #   Push to the main branch -> updates the "Test build" release (Test builds in Store X)
 #   Push to another branch  -> updates that branch's own test build (branch choice in Store X)
 #   Push a tag, v1.2.0      -> makes a new stable release
+#   Every 15 minutes        -> builds any branch made before this file existed, once it has new commits
 # Needs three Actions secrets, added by server/add-signing-keys.sh in the Store-X repo.
 name: Release to Store X
+# A build started for another branch shows that branch in its name.
+run-name: ${{ inputs.branch && format('Release to Store X ({0})', inputs.branch) || 'Release to Store X' }}
 on:
   push:
     branches: ['**']
     tags: ['v*']
   delete:
+  # Branches started before this file was added never build on a push. This catches them.
+  schedule:
+    - cron: '*/15 * * * *'
   workflow_dispatch:
     inputs:
       branch:
@@ -21,12 +27,13 @@ env:
   FLUTTER_VERSION: ''
 permissions:
   contents: write
+  actions: write
 concurrency:
   group: storex-${{ github.event_name }}-${{ inputs.branch || github.ref }}
   cancel-in-progress: true
 jobs:
   release:
-    if: github.event_name != 'delete'
+    if: github.event_name != 'delete' && github.event_name != 'schedule'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -139,6 +146,31 @@ jobs:
             git log -1 --format=%B > notes.txt
             gh release create "$NAME" app-release.apk --target "$(git rev-parse HEAD)" --prerelease --title "$TITLE" --notes-file notes.txt
           fi
+
+  # A branch without its own copy of this file gets no push builds, so build it from here when its newest commit has no test build yet.
+  catch-up:
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          MAIN: ${{ github.event.repository.default_branch }}
+        run: |
+          set -euo pipefail
+          # A build already waiting or running for a branch is not started twice.
+          busy=$(gh api "repos/$GH_REPO/actions/workflows/storex-release.yml/runs?per_page=100" --jq '.workflow_runs[]|select(.status!="completed")|.display_title')
+          gh api --paginate "repos/$GH_REPO/branches?per_page=100" --jq '.[]|"\(.name) \(.commit.sha)"' | while read -r BRANCH SHA; do
+            [ "$BRANCH" = "$MAIN" ] && continue
+            # A branch with its own copy builds itself on every push.
+            if gh api "repos/$GH_REPO/contents/.github/workflows/storex-release.yml?ref=$SHA" --silent 2>/dev/null; then continue; fi
+            NAME="test-build-${BRANCH//\//-}"
+            BUILT=$(gh api "repos/$GH_REPO/releases/tags/$NAME" --jq .target_commitish 2>/dev/null || true)
+            [ "$BUILT" = "$SHA" ] && continue
+            if grep -qxF "Release to Store X ($BRANCH)" <<<"$busy"; then echo "$BRANCH: a build is already running"; continue; fi
+            echo "$BRANCH: newest commit ${SHA:0:7} has no test build, starting one"
+            gh workflow run storex-release.yml --ref "$MAIN" -f branch="$BRANCH" </dev/null
+          done
 
   # A deleted branch takes its test build with it.
   tidy:
